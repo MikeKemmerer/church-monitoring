@@ -19,7 +19,8 @@ stamp = now.isoformat().replace("+00:00", "Z")
 group = {"name":"streaming","type":"group","provider":"yt-streamer"}
 config = {"monitors":[{"name":"apache","type":"systemd"},group], "streaming_diagnostics":{"enabled":True}}
 observation = {"severity":"ok","reason":"Healthy","observed_at":stamp,"age_seconds":0,"stale":False}
-payload = {"schema_version":1,"generated_at":stamp,"components":{k:dict(observation) for k in adapter.FIELDS}}
+payload = {"schema_version":1,"generated_at":stamp,
+           "components":{k:dict(observation) for k in adapter.FIELDS if k != "storage_failover"}}
 payload["components"]["scheduling"].update(source="weekly",provider="api",calendar_required=False,
     decision_observed_at=None,weekly_observed_at=stamp,discovery_fresh=False)
 payload["components"]["auth"]["mode"] = "not_applicable"
@@ -64,4 +65,20 @@ apt-get() { printf '%s\n' "$*" >> "$WORK/package-calls"; }
 install_packages python3 >/dev/null
 [[ "$(tail -n 1 "$WORK/package-calls")" == 'install -y python3' ]]
 grep -q '^    install_packages python3$' "$ROOT/client/install.sh"
-echo 'OK streaming status merge, freshness, digest exclusion, restart authorization and update runtime dependency'
+
+# The regular collector sends ntfy transitions; status reads do not send them.
+awk '/^notify_streaming_storage_transition\(\) \{/,/^}/' "$ROOT/client/collect.sh" > "$WORK/alert.sh"
+source "$WORK/alert.sh"
+notify() { printf '%s\n' "$*" >> "$WORK/alerts"; }
+echo '{"services":[]}' > "$WORK/previous.json"
+echo '{"services":[{"provider":"yt-streamer","storage_alert":{"key":"backup:2026-12-01T10:00:00Z","priority":"default","message":"Azure Blob backup"}}]}' > "$WORK/backup.json"
+echo '{"services":[{"provider":"yt-streamer","storage_alert":{"key":"unavailable","priority":"high","message":"No recording source"}}]}' > "$WORK/unavailable.json"
+notify_streaming_storage_transition "$WORK/previous.json" "$WORK/backup.json"
+notify_streaming_storage_transition "$WORK/backup.json" "$WORK/backup.json"
+notify_streaming_storage_transition "$WORK/backup.json" "$WORK/unavailable.json"
+notify_streaming_storage_transition "$WORK/unavailable.json" "$WORK/unavailable.json"
+notify_streaming_storage_transition "$WORK/unavailable.json" "$WORK/previous.json"
+[[ "$(wc -l < "$WORK/alerts")" -eq 2 ]]
+grep -q -- '-A -p default .*Azure Blob backup' "$WORK/alerts"
+grep -q -- '-A -p high .*No recording source' "$WORK/alerts"
+echo 'OK streaming status, freshness, digest exclusion, alert deduplication and restart authorization'
