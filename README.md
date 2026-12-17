@@ -265,7 +265,7 @@ in through client configuration. Older clients remain supported; older servers
 do not understand this grouped contract. Generic groups need no new installed
 files or permissions.
 
-### Optional streaming diagnostics (display only)
+### Optional streaming diagnostics
 
 The `yt-streamer` adapter implements the yt-azure-streamer v1 diagnostics
 contract, but this implementation does **not** deploy that backend. Update the
@@ -290,8 +290,14 @@ page, not an API/control URL. Only HTTP(S) links without credentials, query,
 fragment, whitespace or unsafe characters are accepted. Omit it if unavailable.
 No link or action is discovered from backend configuration. The dashboard never
 executes `next_action`; known policy projections are text, unknown enums say
-“See streamer diagnostics”. No new notifications are sent: the provider is
-excluded from the status digest's alert selection.
+“See streamer diagnostics”. The provider remains excluded from the status
+digest's alert selection. If supported by the streamer, **Recording failover**
+shows primary, backup, or unavailable storage. On an expected broadcast, the
+normal five-minute host collector uses the existing ntfy configuration to notify
+once on entry to backup playback (including Azure bandwidth use) or when no
+source is usable. Unchanged, stale or intentionally stopped states do not send
+a new notification. The 30-second snapshot collector and status requests
+remain read-only and never send notifications.
 
 The client installer (fresh and update paths) installs Python 3, the
 `church-monitoring-streaming` helper and its service/timer. It enables the

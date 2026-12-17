@@ -18,6 +18,20 @@ notify() {
     [[ -x "$NTFY_BIN" ]] && "$NTFY_BIN" -t "church-monitoring ($(hostname))" "$@" &
     return 0
 }
+notify_streaming_storage_transition() {
+    local previous="$1" current="$2" key priority message old_key
+    IFS=$'\t' read -r key priority message < <(jq -r '
+        [.services[]? | select(.provider == "yt-streamer") | .storage_alert // empty][0]
+        | select(. != null) | [.key, .priority, .message] | @tsv
+    ' "$current") || return 0
+    [[ -n "$key" && -n "$message" && ( "$priority" == default || "$priority" == high ) ]] || return 0
+    old_key=$(jq -r '
+        [.services[]? | select(.provider == "yt-streamer") | .storage_alert.key // empty][0] // ""
+    ' "$previous" 2>/dev/null || true)
+    if [[ "$key" != "$old_key" ]]; then
+        notify -A -p "$priority" -k "recording-storage:$(hostname):$key" "$message"
+    fi
+}
 trap 'notify -p high -k "collect-failed:$(hostname)" "collect.sh failed on $(hostname) (line $LINENO)"' ERR
 
 collect_monitor_group() {
@@ -900,7 +914,7 @@ if [ -f "$CONFIG" ]; then
         NAME=$(echo "$line" | jq -r '.name')
         TYPE=$(echo "$line" | jq -r '.type')
         if [ "$TYPE" = "group" ]; then
-            # Provider data is merged separately without collecting or notifying.
+            # Provider data is merged separately from direct service checks.
             if [[ "$(jq -r '.provider // empty' <<<"$line")" == "yt-streamer" ]] &&
                jq -e '(keys - ["name","label","type","provider","ui_url"] | length) == 0' <<<"$line" >/dev/null; then
                 continue
@@ -1065,6 +1079,7 @@ jq -n \
 
 if [[ -x /usr/local/bin/church-monitoring-streaming ]]; then
     if /usr/local/bin/church-monitoring-streaming merge < "${CACHE}.tmp" > "${CACHE}.streaming"; then
+        notify_streaming_storage_transition "$CACHE" "${CACHE}.streaming"
         mv "${CACHE}.streaming" "${CACHE}.tmp"
     else
         rm -f "${CACHE}.streaming"

@@ -35,6 +35,7 @@ FIELDS = {
                 "saved_enabled_count": (int, float), "selection_source": str,
                 "read_bytes": (int, float), "remote_roundtrip_verified": bool,
                 "upcoming_count": (int, float), "explicit_empty": bool},
+    "storage_failover": {"state": str, "active_source": str, "primary_source": str, "failed_over_at": str},
     "scheduling": {
         **{k: str for k in ("source", "provider", "discovery_checked_at",
                            "discovery_retry_at", "kiosk_failover_at", "kiosk_state",
@@ -237,7 +238,8 @@ def project(group, payload, now, enabled=True):
         error = "Streaming snapshot collection disabled"
     components = payload["components"]
     children = []
-    for name, label in ROWS.items():
+    rows = {**ROWS, "storage_failover": "Recording failover"} if "storage_failover" in components else ROWS
+    for name, label in rows.items():
         src = components.get(name, {})
         ttl = 120 if name == "storage" else 600 if name == "scheduling" and src.get("source") == "youtube" else 90
         value, reason, elapsed = observation(src, ttl, now, snapshot_age)
@@ -274,6 +276,19 @@ def project(group, payload, now, enabled=True):
                     "age_seconds": source_age, "severity": source_value, "reason": source_reason,
                     "stale": source_value == "unknown"}
             children[-1]["source_observations"] = observations
+    failover_row = next((child for child in children if child["name"].endswith("-storage_failover")), None)
+    if failover_row and failover_row["severity"] != "unknown":
+        detail = failover_row["details"]
+        active = {"blob": "Azure Blob", "local": "local storage"}.get(detail.get("active_source"))
+        state = detail.get("state")
+        if state == "unavailable" or (active and state in ("backup", "primary")):
+            context = "No recording source is usable" if state == "unavailable" else f"Source: {active} ({state})"
+            switched = timestamp(detail.get("failed_over_at"))
+            if state == "backup" and switched is not None and age(detail["failed_over_at"], now) is not None:
+                context += " since " + dt.datetime.fromtimestamp(switched, dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            top = max(children, key=lambda child: RANK[child["severity"]])
+            # The dashboard shows one summary, even when another check outranks failover.
+            top["reason"] = context if top is failover_row else top["reason"] + "; " + context
     value, reason = worst([(c["severity"], c["label"] + ": " + c["reason"]) for c in children])
     result = {"name": group["name"], "label": group.get("label", "Streaming"),
               "type": "group", "provider": "yt-streamer", "status": value,
@@ -283,6 +298,22 @@ def project(group, payload, now, enabled=True):
         result["ui_url"] = group["ui_url"]
     if "next_action" in payload and not error:
         result["next_action"] = payload["next_action"]
+    playback = components.get("playback", {})
+    failover = components.get("storage_failover", {})
+    if not error and playback.get("expected") == "running" and (
+            observation(playback, 90, now, snapshot_age)[0] != "unknown"):
+        level = observation(failover, 90, now, snapshot_age)[0]
+        if failover.get("state") == "unavailable" and level == "error":
+            result["storage_alert"] = {"key": "unavailable", "priority": "high",
+                                       "message": "Streaming expected, but no recording source is usable."}
+        elif failover.get("state") == "backup" and level == "warning" and (
+                age(failover.get("failed_over_at"), now) is not None):
+            source = failover.get("active_source")
+            if source in ("blob", "local"):
+                message = ("Streamer switched to Azure Blob backup; playback uses billable bandwidth." if source == "blob"
+                           else "Streamer switched to a local recording backup.")
+                result["storage_alert"] = {"key": "backup:" + failover["failed_over_at"],
+                                           "priority": "default", "message": message}
     return result, blob(components.get("auth", {}), now, error, snapshot_age)
 
 

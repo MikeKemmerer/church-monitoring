@@ -7,6 +7,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'server', 'index.html'),
 const context = vm.createContext({});
 for (const name of ['statusClass', 'monitorSeverityRank', 'monitorGroupSummary',
     'rememberMonitorGroup', 'renderMonitorService', 'renderMonitorServices', 'hostHealth',
+    'kioskServicePair', 'expectedIdleService', 'hostStatus',
     'escapeHtml', 'escapeAttr']) {
     const start = html.indexOf(`function ${name}(`);
     const end = /\n\}\r?\n/.exec(html.slice(start));
@@ -30,7 +31,12 @@ for (const browser of ['browser', 'midori']) {
     assert.equal(health(pair('running (1)', 'running (1)', browser)), 'warn');
     assert.equal(health(pair('not running', 'not running', browser)), 'warn');
     assert.equal(health([...pair('running (1)', 'running (1)', browser), group]), 'err');
+    const idle = context.renderMonitorServices('host', pair('not running', 'running (1)', browser));
+    assert(idle.includes('s-unknown">not running &middot; expected'));
+    assert(!context.renderMonitorServices('host', pair('not running', 'not running', browser)).includes('&middot; expected'));
 }
+assert.equal(context.hostStatus({error:'unreachable'}).label, 'Unavailable');
+assert.equal(context.hostStatus({services:[leaf('apache', 'inactive')]}).reason, 'apache: inactive');
 assert.equal(context.monitorGroupSummary(group).reason, 'failed-worker: failed');
 assert.equal(health([{...group, severity:'error', reason:'Invalid configuration', children:[]}]), 'err');
 assert.equal(health([{...group, severity:'unknown', children:[]}]), 'warn');

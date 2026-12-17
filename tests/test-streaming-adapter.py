@@ -81,6 +81,29 @@ class ProjectionTests(unittest.TestCase):
         self.assertNotIn("units", result["children"][-1]["details"])
         self.assertEqual(self.row(fixture(), "storage")["severity"], "ok")
 
+    def test_recording_failover_alerts_require_fresh_expected_playback(self):
+        payload = fixture()
+        payload["components"]["playback"] = component(expected="running", actual="active")
+        failover = component(severity="warn", state="backup", active_source="blob",
+                             failed_over_at=stamp(-15), credentials="never-export")
+        payload["components"]["storage_failover"] = failover
+        result, _ = adapter.project(GROUP, payload, NOW)
+        self.assertEqual(result["severity"], "warning")
+        self.assertEqual(result["children"][-1]["label"], "Recording failover")
+        self.assertIn("Azure Blob (backup) since", result["reason"])
+        self.assertIn("billable bandwidth", result["storage_alert"]["message"])
+        self.assertNotIn("never-export", json.dumps(result))
+        payload["components"]["encoder"] = component(severity="error", reason="Encoder stalled")
+        summary = adapter.project(GROUP, payload, NOW)[0]["reason"]
+        self.assertIn("Encoder stalled", summary)
+        self.assertIn("Azure Blob (backup)", summary)
+        failover.update(severity="error", state="unavailable")
+        self.assertEqual(adapter.project(GROUP, payload, NOW)[0]["storage_alert"]["priority"], "high")
+        payload["components"]["playback"].update(intentional_pause=True, expected="stopped")
+        self.assertNotIn("storage_alert", adapter.project(GROUP, payload, NOW)[0])
+        payload["components"]["playback"].update(intentional_pause=False, expected="running")
+        self.assertNotIn("storage_alert", adapter.project(GROUP, payload, NOW + 91)[0])
+
     def test_failures_keep_all_unknown(self):
         for payload in ({}, {"schema_version": 2}, {**fixture(), "components": []},
                         {**fixture(), "generated_at": "yesterday"}, {**fixture(), "schema_version": True}):

@@ -16,11 +16,6 @@ h1 a:hover{text-decoration:underline}
 .card.error{border-color:#c0392b}
 .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .card-name{font-size:16px;font-weight:600}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.dot.ok{background:#27ae60}
-.dot.warn{background:#f39c12}
-.dot.err{background:#c0392b}
-.dot.unk{background:#7f8c8d}
 .card-body{display:flex;flex-direction:column;gap:8px}
 .card-stats{min-width:0}
 .screenshot-area{display:none;width:160px}
@@ -52,29 +47,11 @@ button:disabled{opacity:0.5;cursor:default}
 .btn-restart{background:#8b4513;border-color:#a0522d;font-size:11px;padding:2px 6px}
 .btn-restart:hover{background:#a0522d}
 .btn-danger{background:#6b1515;border-color:#8b1010}.btn-danger:hover{background:#8b1010}
-.btn-mode{background:#1a5a3a;border-color:#1e6e44}.btn-mode:hover{background:#1e6e44}
 .confirm-inline{display:inline-flex;align-items:center;gap:5px;background:#1e1e1e;border:1px solid #f39c12;border-radius:4px;padding:3px 8px;font-size:11px;color:#f39c12;flex-wrap:wrap;margin-top:4px}
 .confirm-inline button{padding:2px 7px;font-size:11px}
 .cal-settings-grid{display:flex;gap:8px;flex-wrap:wrap}
 .cal-settings-grid label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#ccc}
 .cal-settings-grid select{font-size:11px;padding:2px}
-.card-head-left{display:flex;align-items:center;gap:8px;min-width:0}
-.menu-wrap{position:relative;flex-shrink:0}
-.menu-btn{background:#0f3460;border:1px solid #1a4a7a;border-radius:4px;padding:2px 8px;font-size:15px;line-height:1;color:#e0e0e0}
-.menu-btn:hover{background:#1a4a7a}
-.menu-dropdown{display:none;position:absolute;left:0;top:100%;margin-top:4px;background:#0a1a35;border:1px solid #1a4a7a;border-radius:6px;padding:4px;min-width:200px;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
-.menu-dropdown.open{display:block}
-.menu-item{display:block;width:100%;text-align:left;background:none;border:none;border-radius:4px;padding:7px 10px;font-size:13px;color:#e0e0e0;white-space:nowrap}
-.menu-item:hover{background:#1a4a7a}
-.menu-item.danger:hover{background:#8b1010}
-.menu-sep{height:1px;background:#1a4a7a;margin:4px 2px;opacity:0.5}
-.menu-label{font-size:10px;color:#7f8c8d;text-transform:uppercase;padding:5px 10px 2px;letter-spacing:0.5px}
-.menu-sub{display:none;padding-left:10px;border-left:2px solid #1a4a7a;margin-left:6px}
-.menu-sub.open{display:block}
-.standby-settings{padding:8px 6px;font-size:11px;border-top:1px solid #1a4a7a;max-width:270px}
-.standby-settings label,.standby-settings small{display:block;margin-top:7px}
-.standby-settings button{margin-top:7px}
-.standby-settings small{color:#7f8c8d;white-space:normal}
 .badge{font-size:10px;padding:1px 5px;border-radius:3px;margin-left:3px;font-weight:600;vertical-align:middle}
 .badge-warn{background:#f39c12;color:#000}
 .badge-info{background:#1a4a7a;color:#e8f4fd}
@@ -117,9 +94,6 @@ button:disabled{opacity:0.5;cursor:default}
 .dev-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .dev-dot.online{background:#27ae60}
 .dev-dot.offline{background:#c0392b}
-.dev-label{font-size:12px;color:#a0a0c0;margin-left:4px}
-.dev-section{margin-top:16px}
-.dev-section h2{font-size:14px;color:#7f8c8d;margin-bottom:8px}
 .dev-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .dev-card{background:#16213e;border-radius:6px;padding:10px 12px;border:1px solid #0f3460;display:flex;align-items:center;justify-content:space-between}
 .dev-card .card-name{font-size:14px;font-weight:600}
@@ -131,8 +105,6 @@ button:disabled{opacity:0.5;cursor:default}
 .user-bar .role-badge{background:#0f3460;border-radius:4px;padding:2px 7px;font-size:11px;text-transform:capitalize}
 .user-bar a, .user-bar button.link-btn{color:#7eb8da;text-decoration:none;background:none;border:none;padding:0;font-size:12px;cursor:pointer}
 .user-bar a:hover, .user-bar button.link-btn:hover{text-decoration:underline}
-.auth-panel{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:50;align-items:center;justify-content:center}
-.auth-panel.open{display:flex}
 .auth-panel-inner{background:#16213e;border:1px solid #0f3460;border-radius:8px;padding:18px;min-width:280px;max-width:90vw;max-height:85vh;overflow:auto}
 .auth-panel-inner h2{font-size:15px;margin-bottom:10px}
 .auth-panel-inner label{display:block;font-size:11px;color:#ccc;margin-top:8px}
@@ -145,23 +117,151 @@ button:disabled{opacity:0.5;cursor:default}
 .add-user-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
 .add-user-form label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#ccc}
 .add-user-form input,.add-user-form select{padding:5px;border-radius:4px;border:1px solid #0f3460;background:#0a1a35;color:#e0e0e0}
-@media(max-width:500px){
-.cards{grid-template-columns:1fr}
-.screenshot-area{width:100%}
-.metrics{grid-template-columns:repeat(2,1fr)}
-.actions{gap:4px}
-button{padding:4px 8px;font-size:11px}
+:root{
+color-scheme:dark;
+--page:oklch(18% .018 249);--surface:oklch(23% .022 249);--raised:oklch(29% .027 249);
+--text:oklch(95% .012 85);--muted:oklch(79% .025 249);--accent:oklch(84% .085 225);
+--warning:oklch(86% .126 82);--danger:oklch(80% .113 25);--outline:oklch(65% .03 249);
+--line:color-mix(in oklch,var(--text) 13%,transparent);--scrim:oklch(14% 0 none / .79);
+--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s6:1.5rem;--s8:2rem;
+--xs:.75rem;--sm:.875rem;--base:1rem;--lg:1.125rem;--xl:1.25rem;--heading:1.5rem;
+--r1:.25rem;--r2:.5rem;--r3:.75rem;--target:2.5rem;--fast:100ms;--motion:200ms;
+--ease-out:cubic-bezier(0,0,.2,1);--ease-in:cubic-bezier(.4,0,1,1);
+--button-raised:inset 0 1px oklch(100% 0 none / .18),inset 0 -2px oklch(0% 0 none / .28),0 2px 3px oklch(0% 0 none / .36);
+--button-primary:inset 0 1px oklch(100% 0 none / .42),inset 0 -2px oklch(0% 0 none / .25),0 2px 3px oklch(0% 0 none / .44),0 4px 8px oklch(0% 0 none / .24);
+--button-pressed:inset 0 2px 4px oklch(0% 0 none / .36),inset 0 -1px oklch(100% 0 none / .2);
+}
+body{min-height:100svh;max-width:88rem;margin:auto;padding:var(--s6);background:var(--page);color:var(--text);font-size:var(--base);line-height:1.5;overflow-wrap:anywhere}
+a,.dev-card a.card-name{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip-link{position:absolute;inset-block-start:var(--s2);inset-inline-start:var(--s3);z-index:3;padding:var(--s2) var(--s3);background:var(--raised);border-radius:var(--r2)}
+.skip-link:not(:focus){clip-path:inset(50%)}
+.page-head,.card-head,.card-head-tools,.refresh-bar,.user-bar,.dev-controls{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3)}
+.page-head,.card-head{justify-content:space-between}
+.page-head{margin-block-end:var(--s6)}
+h1{font-size:var(--heading);margin:0;line-height:1.2;color:var(--text)}
+.section-title{font-size:var(--xl);margin-block:var(--s6) var(--s3);color:var(--text)}
+.block-title{font-size:var(--sm);margin-block-start:var(--s3)}
+.user-bar{margin:0;color:var(--muted);font-size:var(--sm)}
+.user-bar a,.user-bar button.link-btn,.page-head>a{display:inline-flex;align-items:center;min-height:var(--target);color:var(--accent);font-size:var(--sm)}
+.user-bar .role-badge{background:var(--raised);border-radius:var(--r1);font-size:var(--xs)}
+.refresh-bar{padding-block:var(--s3);border-block:1px solid var(--line);margin:0}
+.auto-label{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--target);color:var(--muted);font-size:var(--sm);cursor:pointer}
+.cards,.dev-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--s4);align-items:start}
+.dev-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.card,.dev-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s4)}
+.card.error{border-color:var(--danger)}
+.card-head{align-items:flex-start;margin-block-end:var(--s4)}
+.card-name{font-size:var(--lg);line-height:1.2}
+.card-head-tools{max-width:100%}
+.host-health,.dev-dot{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--sm);font-weight:600;color:var(--muted)}
+.host-health.warn,.card-status-stale,.dev-dot.unknown{color:var(--warning)}
+.host-health.err,.dev-dot.offline,.form-error,.s-inactive,.s-not,.danger{color:var(--danger)}
+.dev-dot{width:auto;height:auto;border-radius:0}
+.dev-dot.online,.dev-dot.offline{background:none}
+.host-reason,.stale,.loading-msg,.cal-info,.info-row,.maintenance-details,.svc-type{font-size:var(--sm);color:var(--muted)}
+.card-status-stale{display:block;margin-block-end:var(--s2)}
+#hostActionsState:empty{margin:0}
+.card-status-stale strong,#hostActionsState,.refresh-bar[data-stale=true] #lastUpdate{color:var(--warning)}
+.svc-type,.svc-version{background:none;border:0;border-radius:0;margin:0;padding:0;min-width:0;max-width:100%}
+.svc-version{font-size:var(--xs);color:var(--muted)}
+.svc-list{font-size:var(--sm)}
+.svc-row{gap:var(--s2);padding-block:var(--s2);border-color:var(--line)}
+.svc-status{min-width:0;max-width:50%;margin:0;overflow-wrap:anywhere}
+.s-active,.s-running,.s-unknown{color:var(--muted)}
+.stream-link{display:inline-flex;align-items:center;min-height:var(--target)}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr));gap:var(--s2);padding-block:var(--s3);margin-block-end:var(--s3);border-block:1px solid var(--line);font-size:var(--xs);color:var(--muted)}
+.metrics span{background:none;padding:0;text-align:start}
+.metrics .val{color:var(--text);font-size:var(--sm);font-variant-numeric:tabular-nums}
+.standby-row{margin-block:var(--s2) var(--s3);border-radius:var(--r2);padding:var(--s3);background:var(--raised);color:var(--text);font-size:var(--sm);font-variant-numeric:tabular-nums}
+.standby-row .btn-group button,.btn-group button,.confirm-inline button{padding:var(--s1) var(--s3);font-size:var(--sm)}
+.btn-group{background:none;padding:0;flex-wrap:wrap;gap:var(--s2);max-width:100%;flex-shrink:1}
+.actions,.action-items{display:flex;flex-wrap:wrap;gap:var(--s2)}
+summary{cursor:pointer;min-height:var(--target);padding-block:var(--s2)}
+.maintenance-details summary{color:var(--accent)}
+.cal-info-warn,.badge-warn{color:var(--warning);background:none}
+.badge-err,.badge-locked{background:none;color:var(--danger)}
+button,input,select{font:inherit}
+button,select,input:not([type=checkbox],[type=radio],[type=file]){min-height:var(--target);max-width:100%;border:1px solid var(--outline);border-radius:var(--r2);background-color:var(--raised);color:var(--text);padding:var(--s1) var(--s3)}
+button{min-width:var(--target);font-size:var(--sm);overflow-wrap:anywhere;touch-action:manipulation;transition:background-color var(--fast),border-color var(--fast)}
+button:not(:disabled,:where(.link-btn,.danger,.btn-danger)){
+background-image:linear-gradient(in oklch,oklch(100% 0 none / .07),oklch(0% 0 none / .1));box-shadow:var(--button-raised)
+}
+button:not(:disabled):hover,select:hover{background-color:color-mix(in oklch,var(--raised),var(--accent) 13%);border-color:var(--accent)}
+button:not(:disabled):active{background-image:none;box-shadow:var(--button-pressed)}
+button.primary:not(:disabled),button.primary:disabled{background-color:var(--accent);border-color:var(--accent);color:var(--page);font-weight:600}
+button.primary:not(:disabled){box-shadow:var(--button-primary)}
+button.primary:not(:disabled):active{box-shadow:var(--button-pressed)}
+button.danger,button.btn-danger{border-color:var(--danger);color:var(--danger)}
+button.danger:hover,button.btn-danger:hover{background-color:color-mix(in oklch,var(--raised),var(--danger) 13%);border-color:var(--danger)}
+input[type=checkbox]{appearance:none;display:inline-grid;place-items:center;flex:none;width:var(--s6);height:var(--s6);cursor:pointer;border:1px solid var(--outline);border-radius:var(--r1);background:var(--raised);color:var(--page);transition:background-color var(--fast)}
+input[type=checkbox]::before{content:"";width:var(--s4);height:var(--s4);background:currentColor;clip-path:polygon(8% 52%,20% 39%,41% 61%,81% 18%,94% 31%,41% 87%);opacity:0;transition:opacity var(--fast)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+input[type=checkbox]:checked::before{opacity:1}
+.host-dialog,.sched-dialog,.auth-panel-inner{background:var(--raised);color:var(--text);border:1px solid var(--outline);border-radius:var(--r3);padding:var(--s4);margin:auto}
+dialog::backdrop,.sched-dialog::backdrop{background:var(--scrim)}
+.host-dialog{width:min(calc(100% - var(--s6)),43rem);max-height:calc(100dvh - var(--s6));overscroll-behavior:contain}
+.dialog-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:start;padding-block-end:var(--s3);margin-block-end:var(--s3);border-block-end:1px solid var(--line)}
+.dialog-head h2{font-size:var(--xl);line-height:1.2}
+.host-dialog-content{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:var(--s4)}
+.host-action-tabs{display:grid;align-content:start;gap:var(--s2)}
+.host-action-tabs button{text-align:start}
+.host-action-tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background-color:color-mix(in oklch,var(--raised),var(--accent) 16%)}
+.action-group h3{font-size:var(--lg);margin-block-end:var(--s3)}
+.action-group .action-items>p,.standby-settings{width:100%}
+.standby-settings{display:grid;gap:var(--s2);margin-block-start:var(--s3)}
+.standby-settings label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.standby-settings .standby-minutes{display:block;width:100%}
+.standby-settings small{font-size:var(--sm);color:var(--muted)}
+.standby-feedback,.form-error{font-size:var(--sm)}
+.standby-feedback:empty,.form-error:empty{margin:0;min-height:0}
+.standby-minutes[aria-invalid=true]{border-color:var(--danger)}
+[hidden]{display:none!important}
+.images-panel,.cec-result,.confirm-inline{background:var(--raised);border-color:var(--line);color:var(--text)}
+.img-tile,.img-noThumb,.auth-panel-inner input,.add-user-form input,.add-user-form select{background:var(--surface)}
+.confirm-inline,.cal-settings-grid label,.images-upload label,.sched-fields,.auth-panel-inner label,.add-user-form label,.users-table{font-size:var(--sm);color:var(--text)}
+.cal-settings-grid select,.cal-settings-grid input{font-size:var(--base)}
+.img-name,.sched-file,.site-footer{font-size:var(--xs);color:var(--muted)}
+.screenshot-area{max-width:100%;width:16rem}
+.screenshot-area a{display:block}
+.auth-panel-inner{min-width:0;width:min(36rem,calc(100vw - var(--s6)));max-height:85dvh}
+.site-footer{border-color:var(--line)}
+.host-overview{margin-block-end:var(--s3);color:var(--muted);font-size:var(--sm)}
+.host-overview strong{color:var(--warning)}
+@supports (transition-behavior:allow-discrete){
+.host-dialog{opacity:0;transition:opacity var(--fast) var(--ease-in),transform var(--fast) var(--ease-in),overlay var(--fast) allow-discrete,display var(--fast) allow-discrete}
+.host-dialog[open]{opacity:1;transition-duration:var(--motion);transition-timing-function:var(--ease-out)}
+@starting-style{.host-dialog[open]{opacity:0;transform:scale(.97)}}
+}
+@media(max-width:42rem){
+.host-dialog-content{grid-template-columns:minmax(0,1fr)}
+.host-action-tabs{display:flex;flex-wrap:wrap}
+}
+@media(max-width:32rem){
+:root{--target:3rem}
+body{padding:var(--s3)}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media(forced-colors:active){
+input[type=checkbox]{appearance:auto}
+input[type=checkbox]::before{content:none}
 }
 </style>
 </head>
 <body>
 
-<h1><span id="brandIcon">&#128225;</span><span id="brandTitle">Church Monitoring</span> <span class="user-bar" id="userBar"></span> <a href="help.html">Help</a></h1>
+<a class="skip-link" href="#hostsTitle">Skip to host status</a>
+<header class="page-head">
+    <h1><span id="brandIcon" aria-hidden="true">&#128225;</span> <span id="brandTitle">Church Monitoring</span></h1>
+    <span class="user-bar" id="userBar"></span> <a href="help.html">Help</a>
+</header>
 
-<div class="auth-panel" id="changePasswordPanel">
-    <div class="auth-panel-inner">
-        <h2>Change Password</h2>
-        <div id="changePasswordError" class="stale"></div>
+<dialog class="auth-panel-inner" id="changePasswordPanel" aria-labelledby="changePasswordTitle">
+        <h2 id="changePasswordTitle">Change password</h2>
+        <div id="changePasswordError" class="form-error" role="alert"></div>
         <label>Current password<input type="password" id="cpCurrent"></label>
         <label>New password (min 8 characters)<input type="password" id="cpNew"></label>
         <label>Confirm new password<input type="password" id="cpConfirm"></label>
@@ -169,33 +269,47 @@ button{padding:4px 8px;font-size:11px}
             <button onclick="closeChangePasswordPanel()">Cancel</button>
             <button onclick="submitChangePassword()">Change Password</button>
         </div>
-    </div>
-</div>
+</dialog>
 
-<div class="auth-panel" id="manageUsersPanel">
-    <div class="auth-panel-inner" style="min-width:520px">
-        <h2>Manage Users</h2>
+<dialog class="auth-panel-inner" id="manageUsersPanel" aria-labelledby="manageUsersTitle">
+        <h2 id="manageUsersTitle">Manage users</h2>
         <div id="manageUsersBody">Loading&hellip;</div>
         <div class="auth-panel-actions">
             <button onclick="closeManageUsersPanel()">Close</button>
-        </div>
+    </dialog>
+</div>
+
+<main>
+    <div class="refresh-bar">
+        <button onclick="fetchAll(true)">Refresh all</button>
+        <label class="auto-label"><input type="checkbox" id="autoRefresh" checked> Auto-refresh every 60s</label>
+        <span class="stale" id="lastUpdate" role="status"></span>
     </div>
-</div>
+    <section aria-labelledby="hostsTitle">
+        <h2 class="section-title" id="hostsTitle" tabindex="-1">Hosts</h2>
+        <p class="host-overview" id="hostOverview" hidden></p>
+        <div class="cards" id="cards">
+            <p class="loading-msg" role="status">Loading host status&hellip;</p>
+        </div>
+    </section>
+    <section id="devSection" aria-labelledby="devicesTitle" hidden>
+        <h2 class="section-title" id="devicesTitle">Devices</h2>
+        <p class="stale" id="deviceUpdate" role="status"></p>
+        <div class="dev-cards" id="devCards"></div>
+    </section>
+</main>
 
-<div class="refresh-bar">
-    <button onclick="fetchAll(true)">&#x21bb; Refresh All</button>
-    <label class="auto-label"><input type="checkbox" id="autoRefresh" checked> Auto-refresh 60s</label>
-    <span class="stale" id="lastUpdate"></span>
-</div>
-
-<div class="cards" id="cards">
-    <div class="loading-msg"><span class="spinner"></span> Loading status&hellip;</div>
-</div>
-
-<div class="dev-section" id="devSection" style="display:none">
-    <h2>Devices</h2>
-    <div class="dev-cards" id="devCards"></div>
-</div>
+<dialog id="hostActions" class="host-dialog" aria-labelledby="hostActionsName">
+    <header class="dialog-head">
+        <div><h2 id="hostActionsName"></h2><p class="host-reason">Host actions</p></div>
+        <form method="dialog"><button autofocus aria-label="Close host actions">&times;</button></form>
+    </header>
+    <p id="hostActionsState" class="card-status-stale" role="status"></p>
+    <div class="host-dialog-content">
+        <div class="host-action-tabs" role="group" aria-label="Action categories"></div>
+        <div class="host-action-groups"></div>
+    </div>
+</dialog>
 
 <footer class="site-footer" id="siteFooter"></footer>
 
@@ -280,11 +394,11 @@ function openChangePasswordPanel() {
     document.getElementById('cpNew').value = '';
     document.getElementById('cpConfirm').value = '';
     document.getElementById('changePasswordError').textContent = '';
-    document.getElementById('changePasswordPanel').classList.add('open');
+    document.getElementById('changePasswordPanel').showModal();
 }
 
 function closeChangePasswordPanel() {
-    document.getElementById('changePasswordPanel').classList.remove('open');
+    document.getElementById('changePasswordPanel').close();
 }
 
 function submitChangePassword() {
@@ -314,12 +428,12 @@ function submitChangePassword() {
 }
 
 function openManageUsersPanel() {
-    document.getElementById('manageUsersPanel').classList.add('open');
+    document.getElementById('manageUsersPanel').showModal();
     loadManageUsersPanel();
 }
 
 function closeManageUsersPanel() {
-    document.getElementById('manageUsersPanel').classList.remove('open');
+    document.getElementById('manageUsersPanel').close();
 }
 
 function loadManageUsersPanel() {
@@ -506,28 +620,34 @@ function renderMonitorService(svc) {
             escapeHtml(version.label + ' ' + version.value) + '</span>';
     });
     if (svc.reason || svc.detail) {
-        detailHtml = '<div class="svc-type" style="margin-top:2px;max-width:100%;overflow-wrap:anywhere;">' +
+        detailHtml = '<div class="svc-type">' +
             escapeHtml(svc.reason || svc.detail) + '</div>';
     }
     var statusStyle = svc.severity ? (monitorSeverityRank(svc.severity) >= 2 ? 's-inactive' :
         (svc.severity === 'ok' ? 's-active' : 's-unknown')) : statusClass(svc.status);
+    if (svc.expectedIdle) statusStyle = 's-unknown';
     return '<div class="svc-row"><span class="svc-name"><span class="svc-name-line">' +
         escapeHtml(svc.label || svc.name) + versionHtml +
         (svc.type ? '<span class="svc-type">' + escapeHtml(svc.type) + '</span>' : '') +
         '</span>' + detailHtml + '</span>' +
-        '<span class="svc-status ' + statusStyle + '">' + escapeHtml(svc.status) + '</span></div>';
+        '<span class="svc-status ' + statusStyle + '">' + escapeHtml(svc.status) +
+        (svc.expectedIdle ? ' &middot; expected' : '') + '</span></div>';
 }
 
 function renderMonitorServices(host, services) {
     var html = '<div class="svc-list">';
+    var pair = kioskServicePair(services);
     services.forEach(function(svc) {
-        if (svc.type !== 'group') { html += renderMonitorService(svc); return; }
+        if (svc.type !== 'group') {
+            html += renderMonitorService(expectedIdleService(svc, pair) ? Object.assign({}, svc, {expectedIdle:true}) : svc);
+            return;
+        }
         var summary = monitorGroupSummary(svc);
         if (svc.provider === 'yt-streamer') {
             html += renderMonitorService({name:svc.name, label:svc.label || 'Streaming',
                 status:summary.severity, severity:summary.severity, reason:summary.reason});
             var pageUrl = streamingPageUrl(svc.ui_url);
-            if (pageUrl) html += '<div class="svc-type"><a href="' + escapeHtml(pageUrl) +
+            if (pageUrl) html += '<div><a class="stream-link" href="' + escapeHtml(pageUrl) +
                 '" target="_blank" rel="noopener noreferrer">Open streaming service</a></div>';
             return;
         }
@@ -543,18 +663,7 @@ function renderMonitorServices(host, services) {
     return html + '</div>';
 }
 
-function hostHealth(data) {
-    if (data.error) return 'err';
-    var svcs = data.services || [];
-    var groupRank = 0;
-    svcs.forEach(function(svc) {
-        if (svc.type === 'group') groupRank = Math.max(groupRank, monitorSeverityRank(monitorGroupSummary(svc).severity));
-    });
-    if (groupRank === 3) return 'err';
-    var bad = groupRank > 0 || !!(data.bluetooth_hid && data.bluetooth_hid.status !== 'connected');
-
-    // Identify mutual-exclusion pair: vlc and the failover browser.
-    // Legacy clients report that browser as "midori".
+function kioskServicePair(svcs) {
     var vlcSvc = null, browserSvc = null;
     svcs.forEach(function(svc) {
         if (svc.type === 'group') return;
@@ -564,105 +673,95 @@ function hostHealth(data) {
 
     var vlcUp = vlcSvc && vlcSvc.status && vlcSvc.status.indexOf('running') === 0;
     var browserUp = browserSvc && browserSvc.status && browserSvc.status.indexOf('running') === 0;
-    var hasPair = vlcSvc && browserSvc;
+    return vlcSvc && browserSvc ? {vlc:vlcSvc,browser:browserSvc,vlcUp:vlcUp,browserUp:browserUp} : null;
+}
 
-    // Both running = caution
-    if (hasPair && vlcUp && browserUp) bad = true;
+function expectedIdleService(svc, pair) {
+    return pair && (svc.status === 'inactive' || svc.status === 'not running') &&
+        ((svc === pair.browser && pair.vlcUp) || (svc === pair.vlc && pair.browserUp));
+}
 
-    // Check all services, but skip the expected-down member of the pair
-    svcs.forEach(function(svc) {
-        if (svc.type === 'group') return;
-        if (svc.status === 'inactive' || svc.status === 'not running') {
-            // If this is the idle member of the VLC/browser pair, it is expected.
-            if (hasPair && ((svc === browserSvc && vlcUp) || (svc === vlcSvc && browserUp))) return;
-            bad = true;
+function hostStatus(data) {
+    if (data.error) return {level:'err', label:'Unavailable', reason:data.error};
+    var services = data.services || [];
+    var worst = null;
+    services.forEach(function(svc) {
+        if (svc.type === 'group') {
+            var group = monitorGroupSummary(svc);
+            var rank = monitorSeverityRank(group.severity);
+            if (rank && (!worst || rank > worst.rank)) worst = {rank:rank,
+                reason:(svc.label || svc.name) + ': ' + (group.reason || group.severity)};
         }
     });
+    if (worst && worst.rank === 3) return {level:'err', label:'Needs attention', reason:worst.reason};
+    var pair = kioskServicePair(services);
+    var stopped = services.find(function(svc) {
+        return svc.type !== 'group' && (svc.status === 'inactive' || svc.status === 'not running') && !expectedIdleService(svc, pair);
+    });
+    var reason = worst ? worst.reason :
+        pair && !!pair.vlcUp === !!pair.browserUp ? (pair.vlcUp ? 'VLC and the browser are both running' : 'Neither VLC nor the browser is running') :
+        stopped ? (stopped.label || stopped.name) + ': ' + stopped.status :
+        data.bluetooth_hid && data.bluetooth_hid.status !== 'connected' ? 'Bluetooth: ' + (data.bluetooth_hid.status || 'unavailable') : '';
+    return reason ? {level:'warn', label:'Needs attention', reason:reason} : {level:'ok', label:'Healthy',
+        reason:pair && pair.browserUp && !pair.vlcUp ? 'Browser fallback is active' : ''};
+}
 
-    // Neither running when both are monitored = bad
-    if (hasPair && !vlcUp && !browserUp) bad = true;
-
-    return bad ? 'warn' : 'ok';
+function hostHealth(data) {
+    return hostStatus(data).level;
 }
 
 function renderMenu(name, data) {
     var n = escapeAttr(name);
-    var m = '<div class="menu-wrap">';
-    m += '<button class="menu-btn" title="Actions" onclick="toggleMenu(event,\'' + n + '\')">&#9776;</button>';
-    m += '<div class="menu-dropdown" id="menu-' + n + '">';
-
-    // Backup actions
-    m += '<div class="menu-label">Backup</div>';
-    if (hasRole('contributor')) {
-        m += '<button class="menu-item" onclick="backup(\'' + n + '\')">&#128190; Create backup</button>';
+    var contributor = hasRole('contributor');
+    var groups = [];
+    function group(label, html) {
+        groups.push('<section class="action-group" data-label="' + escapeHtml(label) + '"><h3>' +
+            escapeHtml(label) + '</h3><div class="action-items">' + html + '</div></section>');
     }
-    if (hasRole('admin')) {
-        m += '<button class="menu-item" onclick="downloadBackup(\'' + n + '\')">&#11015; Download latest backup</button>';
-    }
-
-    // Restart entries for each monitored systemd service
-    var systemd = (data.services || []).filter(function(svc) { return svc.type === 'systemd'; });
-    if (systemd.length && hasRole('contributor')) {
-        m += '<div class="menu-sep"></div><div class="menu-label">Restart service</div>';
-        systemd.forEach(function(svc) {
-            m += '<button class="menu-item" onclick="restartServiceMenu(\'' + n + '\',\'' + escapeAttr(svc.name) + '\')">&#x21bb; ' + escapeHtml(svc.name) + '</button>';
-        });
-    }
-
-    // CEC submenu (if enabled on this client) — status check is read-only and
-    // available to everyone; the control actions require contributor.
-    if (data.cec_enabled) {
-        m += '<div class="menu-sep"></div>';
-        m += '<button class="menu-item" onclick="toggleSub(event,\'cec-' + n + '\')">&#128250; TV (CEC) &#9656;</button>';
-        m += '<div class="menu-sub" id="sub-cec-' + n + '">';
-        m += '<button class="menu-item" onclick="checkCecMenu(\'' + n + '\')">Check status</button>';
-        if (hasRole('contributor')) {
-            m += '<button class="menu-item" onclick="cecControlMenu(\'' + n + '\',\'on\')">&#9654; Power on</button>';
-            m += '<button class="menu-item" onclick="cecControlMenu(\'' + n + '\',\'standby\')">&#9724; Standby</button>';
-            m += '<button class="menu-item" onclick="cecControlMenu(\'' + n + '\',\'active\')">&#127909; Active input</button>';
-        }
-        m += '</div>';
-    }
-
     if (data.display_control || (data.standby_timer && data.standby_timer.settings_version === 1)) {
-        var displayControlInfo = data.display_control || {};
-        var displayLabel = displayControlInfo.label || (data.display_control ? 'Display' : 'TV + HDMI');
-        var displayOnLabel = displayControlInfo.on_label || 'On';
-        var displayOffLabel = displayControlInfo.off_label || 'Off';
-        m += '<div class="menu-sep"></div>';
-        m += '<button class="menu-item" onclick="toggleSub(event,\'display-' + n + '\')">&#128421; ' + escapeHtml(displayLabel) + ' &#9656;</button>';
-        m += '<div class="menu-sub" id="sub-display-' + n + '">';
-        if (data.display_control && hasRole('contributor')) {
-            m += '<button class="menu-item" onclick="displayControlMenu(\'' + n + '\',\'on\')">&#9654; ' + escapeHtml(displayOnLabel) + '</button>';
-            m += '<button class="menu-item" onclick="displayControlMenu(\'' + n + '\',\'off\')">&#9724; ' + escapeHtml(displayOffLabel) + '</button>';
-        }
-        m += renderStandbySettings(name, data.standby_timer);
-        m += '</div>';
+        var display = data.display_control || {};
+        var power = data.display_control && contributor ?
+            '<button onclick="displayControlMenu(\'' + n + '\',\'on\')">' + escapeHtml(display.on_label || 'Turn display on') + '</button>' +
+            '<button onclick="displayControlMenu(\'' + n + '\',\'off\')">' + escapeHtml(display.off_label || 'Turn display off') + '</button>' : '';
+        group(display.label || 'TV + HDMI', power + renderStandbySettings(name, data.standby_timer));
     }
-
-    // Reboot (destructive)
-    if (hasRole('contributor')) {
-        m += '<div class="menu-sep"></div>';
-        m += '<button class="menu-item danger" onclick="rebootHostMenu(\'' + n + '\')">&#x23FB; Reboot host</button>';
+    if (data.cec_enabled) {
+        group('TV (CEC)', '<button onclick="checkCecMenu(\'' + n + '\')">Check status</button>' +
+            (contributor ?
+                '<button onclick="cecControlMenu(\'' + n + '\',\'on\')">Power on</button>' +
+                '<button onclick="cecControlMenu(\'' + n + '\',\'standby\')">Standby</button>' +
+                '<button onclick="cecControlMenu(\'' + n + '\',\'active\')">Active input</button>' : ''));
     }
-
-    m += '</div></div>';
-    return m;
+    if (contributor) {
+        var restart = (data.services || []).filter(function(svc) { return svc.type === 'systemd'; }).map(function(svc) {
+            return '<button onclick="restartServiceMenu(\'' + n + '\',\'' + escapeAttr(svc.name) + '\')">Restart ' +
+                escapeHtml(svc.label || svc.name) + '</button>';
+        }).join('');
+        if (restart) group('Restart service', restart);
+        group('Backup', '<button onclick="backup(\'' + n + '\')">Create backup</button>' +
+            (hasRole('admin') ? '<button onclick="downloadBackup(\'' + n + '\')">Download latest backup</button>' : ''));
+        group('Host power', '<p>Rebooting interrupts services on this host.</p>' +
+            '<button class="danger" onclick="rebootHostMenu(\'' + n + '\')">Reboot host</button>');
+    }
+    if (!groups.length) return '';
+    return '<button class="host-action-button" aria-label="Actions for ' + escapeHtml(name) +
+        '" aria-haspopup="dialog" aria-controls="hostActions" aria-expanded="false" onclick="openHostActions(this)">Actions</button>' +
+        '<template class="host-action-template">' + groups.join('') + '</template>';
 }
 
 function renderCard(data) {
     var name = data.client_name || data.hostname || 'unknown';
-    var health = hostHealth(data);
-
-    if (data.error && !data.services) {
-        return '<div class="card error"><div class="card-head"><span class="card-name">' +
-            name + '</span><span class="dot err"></span></div>' +
-            '<div style="color:#c0392b;font-size:13px;">' + escapeHtml(data.error) + '</div></div>';
-    }
-
-    var html = '<div class="card"><div class="card-head"><div class="card-head-left">' +
-        renderMenu(name, data) +
-        '<span class="card-name">' + escapeHtml(name) + '</span></div><span class="dot ' + health + '"></span></div>';
+    var status = hostStatus(data);
+    var offline = !!data.error && !data.services;
+    var icon = status.level === 'ok' ? '&#10003;' : status.level === 'warn' ? '&#9651;' : '&times;';
+    var html = '<article class="card' + (status.level === 'err' ? ' error' : '') + '" data-host="' + escapeHtml(name) + '">' +
+        '<header class="card-head"><div class="card-title" data-card-part="title">' +
+        '<h3 class="card-name"><bdi>' + escapeHtml(name) + '</bdi></h3>' +
+        (status.reason ? '<p class="host-reason">' + escapeHtml(status.reason) + '</p>' : '') + '</div>' +
+        '<div class="card-head-tools"><span class="host-health ' + status.level + '" data-card-part="health">' +
+        '<span aria-hidden="true">' + icon + '</span> ' + status.label + '</span>' +
+        '<div data-card-part="menu">' + (data.error ? '' : renderMenu(name, data)) + '</div></div></header>';
+    html += '<p class="card-status-stale stale" data-card-part="freshness">' + hostFreshness(data) + '</p>';
 
     html += '<div class="card-body">';
 
@@ -673,36 +772,39 @@ function renderCard(data) {
     html += '<div class="card-stats">';
 
     // Metrics
-    html += '<div class="metrics">';
+    html += '<div data-card-part="readings">';
+    html += offline ? '' : '<div class="metrics">';
+    if (!offline) {
     html += '<span>Uptime<span class="val">' + formatUptime(data.uptime_seconds) + '</span></span>';
-    if (data.load) html += '<span>CPU Load<span class="val">' + data.load.avg_1 + '</span></span>';
-    if (data.memory) html += '<span>Memory<span class="val">' + data.memory.used_mb + '/' + data.memory.total_mb + ' MB</span></span>';
+    if (data.load) html += '<span>CPU load<span class="val">' + escapeHtml(data.load.avg_1) + '</span></span>';
+    if (data.memory) html += '<span>Memory<span class="val">' + escapeHtml(data.memory.used_mb) + '/' + escapeHtml(data.memory.total_mb) + ' MB</span></span>';
     if (data.disk) {
         var diskPct = data.disk.pct != null ? parseFloat(data.disk.pct) : 0;
-        var diskStyle = diskPct >= 95 ? ' style="color:#c0392b"' : diskPct >= 85 ? ' style="color:#f39c12"' : '';
+        var diskStyle = diskPct >= 95 ? ' style="color:var(--danger)"' : diskPct >= 85 ? ' style="color:var(--warning)"' : '';
         html += '<span>Disk<span class="val"' + diskStyle + '>' +
             Math.round(data.disk.used_mb / 1024 * 10) / 10 + '/' +
             Math.round(data.disk.total_mb / 1024 * 10) / 10 + ' GB' +
-            (diskPct ? '<small style="font-size:10px;margin-left:2px">(' + diskPct + '%)</small>' : '') +
+            (diskPct ? ' <small>(' + diskPct + '%)</small>' : '') +
             '</span></span>';
     }
     if (data.temperature_c !== null && data.temperature_c !== undefined) {
         var tempC = parseFloat(data.temperature_c);
-        var tempStyle = tempC >= 80 ? ' style="color:#c0392b"' : tempC >= 70 ? ' style="color:#f39c12"' : '';
+        var tempStyle = tempC >= 80 ? ' style="color:var(--danger)"' : tempC >= 70 ? ' style="color:var(--warning)"' : '';
         var thrBadge = '';
         if (data.throttle_hex && data.throttle_hex !== '0x0') {
             var tval = parseInt(data.throttle_hex, 16);
             if (tval & 0xf) thrBadge = ' <span class="badge badge-err" title="' + escapeHtml(data.throttle_hex) + '">THR</span>';
             else if (tval & 0xf0000) thrBadge = ' <span class="badge badge-warn" title="' + escapeHtml(data.throttle_hex) + '">THR\u2605</span>';
         }
-        html += '<span>Temp<span class="val"' + tempStyle + '>' + data.temperature_c + '&deg;C' + thrBadge + '</span></span>';
+        html += '<span>Temp<span class="val"' + tempStyle + '>' + escapeHtml(data.temperature_c) + '&deg;C' + thrBadge + '</span></span>';
     }
-    html += '</div>';
+        html += '</div>';
+    }
 
     // HDMI state, cert expiry, and calendar images info rows
     var infoRow = [];
     if (data.hdmi) {
-        var hdmiCol = data.hdmi === 'connected' ? '#27ae60' : (data.hdmi === 'unknown' ? '#7f8c8d' : '#c0392b');
+        var hdmiCol = data.hdmi === 'disconnected' ? 'var(--danger)' : 'var(--muted)';
         var hdmiTip = '';
         if (data.hdmi_source || data.hdmi_raw) {
             hdmiTip = 'Physical connector detection only; does not report TV panel power.' +
@@ -717,9 +819,8 @@ function renderCard(data) {
     if (data.display_signal) {
         var displaySignal = data.display_signal;
         var signalState = displaySignal.signal || 'unavailable';
-        var signalColor = signalState === 'active' ? '#27ae60' :
-            signalState === 'off' ? '#f39c12' :
-            signalState === 'disconnected' ? '#c0392b' : '#7f8c8d';
+        var signalColor = signalState === 'off' ? 'var(--warning)' :
+            signalState === 'disconnected' ? 'var(--danger)' : 'var(--muted)';
         var signalTip = 'Computer output state; does not report TV panel power.' +
             '\nX11 output: ' + (displaySignal.output || 'unknown') +
             '\nConnector: ' + (displaySignal.connection || 'unknown') +
@@ -728,9 +829,9 @@ function renderCard(data) {
     }
     if (data.bluetooth_hid) {
         var bluetoothState = data.bluetooth_hid.status || 'unavailable';
-        var bluetoothColor = bluetoothState === 'connected' ? '#27ae60' :
-            bluetoothState === 'waiting' ? '#f39c12' :
-            bluetoothState === 'inactive' || bluetoothState === 'failed' || bluetoothState === 'error' ? '#c0392b' : '#7f8c8d';
+        var bluetoothColor = bluetoothState === 'connected' ? 'var(--muted)' :
+            bluetoothState === 'waiting' ? 'var(--warning)' :
+            bluetoothState === 'inactive' || bluetoothState === 'failed' || bluetoothState === 'error' ? 'var(--danger)' : 'var(--muted)';
         var bluetoothTip = 'Fire TV Bluetooth HID channel' +
             '\nService: ' + (data.bluetooth_hid.service || 'unknown') +
             (data.bluetooth_hid.remote_address ? '\nRemote: ' + data.bluetooth_hid.remote_address : '');
@@ -739,7 +840,7 @@ function renderCard(data) {
     var maintenanceMetrics = [];
     (data.slow_metrics || []).forEach(function(m) {
         if (m.status === 'unavailable') return;
-        var col = m.status === 'error' ? '#c0392b' : m.status === 'warn' ? '#f39c12' : '#7f8c8d';
+        var col = m.status === 'error' ? 'var(--danger)' : m.status === 'warn' ? 'var(--warning)' : 'var(--muted)';
         var metricHtml = '<span style="color:' + col + '" title="' + escapeHtml(m.tooltip || '') + '">' + escapeHtml(m.label) + ': ' + escapeHtml(m.value) + '</span>';
         if (m.status === 'warn' || m.status === 'error') infoRow.push(metricHtml);
         else maintenanceMetrics.push(metricHtml);
@@ -747,7 +848,9 @@ function renderCard(data) {
     if (infoRow.length) {
         html += '<div class="info-row">' + infoRow.join('') + '</div>';
     }
-    html += renderStandbyRow(name, data.standby_timer);
+    html += '</div><div data-card-part="standby">' +
+        (data.error ? '' : renderStandbyRow(name, data.standby_timer)) + '</div>';
+    html += '<div data-card-part="details">';
     if (maintenanceMetrics.length) {
         html += '<details class="maintenance-details"><summary>Maintenance details (' + maintenanceMetrics.length + ')</summary>' +
             '<div class="maintenance-items">' + maintenanceMetrics.join('') + '</div></details>';
@@ -755,20 +858,23 @@ function renderCard(data) {
     if (data.calendar_images) {
         var ci = data.calendar_images;
         html += '<div class="' + (ci.stale > 0 ? 'cal-info-warn' : 'cal-info') + '">';
-        html += '&#128444; Cal images: <b>' + ci.total + '</b>';
-        if (ci.stale > 0) html += ' &mdash; <span class="badge badge-warn">' + ci.stale + ' stale</span>';
+        html += 'Calendar images: <b>' + escapeHtml(ci.total) + '</b>';
+        if (ci.stale > 0) html += ' &middot; <span class="badge badge-warn">' + escapeHtml(ci.stale) + ' stale</span>';
         html += '</div>';
     }
 
     // Services list (flex rows instead of table)
     if (data.services && data.services.length) {
+        html += '<h4 class="block-title">Services' + (data.error ? ' &middot; Last known' : '') + '</h4>';
         html += renderMonitorServices(name, data.services);
     }
+    html += '</div>';
 
     // Actions
-    html += '<div class="actions">';
-    html += '<button onclick="refreshOne(\'' + escapeAttr(name) + '\')">&#x21bb; Refresh</button>';
-    html += '<button onclick="captureScreen(\'' + escapeAttr(name) + '\')">📷 Screenshot</button>';
+    html += '<div class="actions" data-card-part="actions">';
+    html += '<button aria-label="Refresh host: ' + escapeHtml(name) + '" onclick="refreshOne(\'' + escapeAttr(name) + '\')">Refresh host</button>';
+    if (!data.error) {
+    html += '<button aria-label="Screenshot for ' + escapeHtml(name) + '" onclick="captureScreen(\'' + escapeAttr(name) + '\')">Screenshot</button>';
     // Mode switch (show if kiosk processes are monitored)
     var hasVlc = false, hasBrowser = false, hasMidori = false;
     (data.services || []).forEach(function(svc) {
@@ -780,46 +886,53 @@ function renderCard(data) {
     if (hasVlc || hasBrowser || hasMidori) {
         html += '<span class="btn-group">';
         if (hasRole('contributor')) {
-            html += '<button class="btn-mode" onclick="modeSwitch(\'' + escapeAttr(name) + '\',\'vlc\',this)">&#9654; VLC</button>';
-            html += '<button class="btn-mode" onclick="modeSwitch(\'' + escapeAttr(name) + '\',\'browser\',this)">&#127760; Browser</button>';
+            html += '<button onclick="modeSwitch(\'' + escapeAttr(name) + '\',\'vlc\',this)">Switch to VLC</button>';
+            html += '<button onclick="modeSwitch(\'' + escapeAttr(name) + '\',\'browser\',this)">Switch to browser</button>';
         }
         html += '</span>';
     }
     if ((hasBrowser || hasMidori) && hasRole('contributor')) {
         var browserType = data.browser && data.browser.type === 'falkon' ? 'falkon' : '';
         var browserScale = data.browser && data.browser.scale ? data.browser.scale : '1';
-        html += '<button onclick="toggleCalendarPanel(\'' + escapeAttr(name) + '\',this,\'' + browserType + '\',\'' + escapeAttr(browserScale) + '\')">&#127912; Calendar</button>';
+        html += '<button onclick="toggleCalendarPanel(\'' + escapeAttr(name) + '\',this,\'' + browserType + '\',\'' + escapeAttr(browserScale) + '\')">Calendar</button>';
     }
     if (data.calendar_images) {
-        html += '<button onclick="toggleImagesPanel(\'' + escapeAttr(name) + '\',this)">&#128444; Manage Images' +
-            (data.calendar_images.stale > 0 ? ' <span class="badge badge-warn">' + data.calendar_images.stale + '</span>' : '') +
+        html += '<button onclick="toggleImagesPanel(\'' + escapeAttr(name) + '\',this)">Manage images' +
+            (data.calendar_images.stale > 0 ? ' <span class="badge badge-warn">' + escapeHtml(data.calendar_images.stale) + '</span>' : '') +
             '</button>';
     }
+    }
     html += '</div>';
-    html += '<span class="stale">Cached ' + ago(data.timestamp) + '</span>';
 
     // CEC result area
-    if (data.cec_enabled) {
-        var cached = cecCache[name];
-        var cecDisplay = cached ? 'display:block' : 'display:none';
-        var cecContent = cached ? renderCecResult(cached) : '';
-        html += '<div class="cec-result" id="cec-' + escapeHtml(name) + '" style="' + cecDisplay + '">' + cecContent + '</div>';
-    }
+    var cached = data.cec_enabled && cecCache[name];
+    html += '<div class="cec-result" role="status" id="cec-' + escapeHtml(name) + '" style="display:' +
+        (cached ? 'block' : 'none') + '">' + (cached ? renderCecResult(cached) : '') + '</div>';
 
     // Calendar images management panel (populated on demand)
-    if (data.calendar_images) {
-        html += '<div class="images-panel" id="images-panel-' + safeId(name) + '"></div>';
-    }
+    html += '<div class="images-panel" id="images-panel-' + safeId(name) + '"></div>';
 
     html += '</div>'; // card-stats
 
     html += '</div>'; // card-body
-    html += '</div>'; // card
+    html += '</article>';
     return html;
 }
 
+function hostFreshness(data) {
+    var time = Date.parse(data.timestamp);
+    if (!Number.isFinite(time)) return 'Collection time unavailable';
+    return (isHostStale(data) ? '<strong>Stale</strong> &middot; Last collected ' : 'Collected ') +
+        '<time datetime="' + new Date(time).toISOString() + '">' + escapeHtml(new Date(time).toLocaleString()) + '</time>';
+}
+
+function isHostStale(data) {
+    var time = Date.parse(data.timestamp);
+    return !!data.error || !Number.isFinite(time) || Date.now() - time > 10 * 60 * 1000;
+}
+
 function escapeHtml(s) {
-    if (!s) return '';
+    if (s == null) return '';
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
@@ -851,7 +964,7 @@ function safeImageDataUrl(s) {
 function renderCecResult(cached) {
     var power = cached.tv_power || 'unknown';
     var input = cached.hdmi_input || 'unknown';
-    var color = power === 'on' ? '#27ae60' : power === 'standby' ? '#f39c12' : '#7f8c8d';
+    var color = power === 'standby' ? 'var(--warning)' : 'var(--muted)';
     return '<span style="color:' + color + '">&#9679;</span> TV: <b>' + escapeHtml(power) +
         '</b> &nbsp; HDMI: <b>' + escapeHtml(input) + '</b> &nbsp; ' +
         '<span class="cec-ago" data-ts="' + cached.fetchedAt + '">' + ago(new Date(cached.fetchedAt).toISOString()) + '</span>';
@@ -875,7 +988,7 @@ function renderStandbyRow(name, st) {
         return '<div class="standby-row">&#9201; TV standby sent &mdash; kiosk stays in failover until the next restart</div>';
     }
     if (st.state === 'stale') {
-        return '<div class="standby-row" style="color:#c0392b">&#9201; Standby countdown is not updating</div>';
+        return '<div class="standby-row" style="color:var(--danger)">Standby countdown is not updating</div>';
     }
     if (st.state !== 'counting' || !st.deadline) return '';
     var adj = st.adjust_minutes || 0;
@@ -889,8 +1002,8 @@ function renderStandbyRow(name, st) {
         var n = escapeAttr(name);
         html += '<span class="btn-group">' +
             '<button class="standby-minus" onclick="standbyAdjust(\'' + n + '\',\'minus\',this)">&minus;30 min</button>' +
-            '<button onclick="standbyAdjust(\'' + n + '\',\'plus\',this)">+30 min</button>' +
-            (adj ? '<button onclick="standbyAdjust(\'' + n + '\',\'reset\',this)">Reset</button>' : '') +
+                '<button onclick="standbyAdjust(\'' + n + '\',\'plus\',this)">+30 min</button>' +
+                (adj ? '<button class="standby-reset" onclick="standbyAdjust(\'' + n + '\',\'reset\',this)">Reset</button>' : '') +
             '</span>';
     }
     return html + '</div>';
@@ -903,45 +1016,61 @@ function renderStandbySettings(name, st) {
     }
     var minutes = st.default_minutes;
     if (!Number.isInteger(minutes) || minutes < 0 || minutes > 720) return '';
-    var html = '<div class="standby-settings" onclick="event.stopPropagation()"><div class="standby-default">Saved TV-off timeout: ' +
+    var html = '<div class="standby-settings"><div class="standby-default">Saved TV-off timeout: ' +
         (minutes === 0 ? 'disabled in legacy kiosk configuration' : minutes + ' min from failover start') + '</div>';
     if (hasRole('contributor')) {
-        html += '<label>Future countdowns <input class="standby-minutes" type="number" min="5" max="720" step="1" value="' +
-            (minutes >= 5 ? minutes : 60) + '" style="width:65px" aria-label="Auto TV-off timeout in minutes"> min</label>';
+        html += '<label>Future TV-off timeout (minutes) <input class="standby-minutes" type="number" min="5" max="720" step="1" required value="' +
+            (minutes >= 5 ? minutes : 60) + '" aria-describedby="standbyHint standbyError"></label>' +
+            '<p class="form-error" id="standbyError" role="alert"></p>' +
+            '<small id="standbyHint">5&ndash;720 minutes. Apply sets the total time since failover began, not time remaining.</small>';
         if (st.state === 'counting' && st.deadline * 1000 > Date.now() &&
             st.updated_epoch * 1000 <= Date.now() && Date.now() - st.updated_epoch * 1000 <= 120000) {
             html += '<label><input class="standby-apply" type="checkbox"> Apply to current countdown</label>';
         }
-        html += '<button onclick="standbySave(\'' + escapeAttr(name) + '\',this)">Save default</button>' +
-            '<small title="Apply sets total time since failover began, not time remaining; at least 5 minutes must remain.">' +
-            '5–720 min. Future countdowns only unless checked.</small>';
+        html += '<div><button class="primary" onclick="standbySave(\'' + escapeAttr(name) + '\',this)">Save default</button></div>' +
+            '<p class="standby-feedback" role="status"></p>';
     }
     return html + '</div>';
 }
 
 function standbySave(name, btn) {
     var panel = btn.closest('.standby-settings');
-    var raw = panel.querySelector('.standby-minutes').value;
+    var input = panel.querySelector('.standby-minutes');
+    var error = panel.querySelector('.form-error');
+    var feedback = panel.querySelector('.standby-feedback');
+    var raw = input.value;
     var minutes = Number(raw);
     if (!/^[1-9][0-9]{0,2}$/.test(raw) || minutes < 5 || minutes > 720) {
-        alert('Enter a whole number from 5 to 720 minutes.');
+        error.textContent = 'Enter a whole number from 5 to 720 minutes.';
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
         return;
     }
+    error.textContent = '';
+    input.removeAttribute('aria-invalid');
     var checkbox = panel.querySelector('.standby-apply');
     var apply = checkbox && checkbox.checked ? 1 : 0;
+    feedback.textContent = 'Saving\u2026';
     btn.disabled = true;
-    fetch('/cgi-bin/host-action.cgi?host=' + encodeURIComponent(name) +
+    btn.dataset.busy = 'true';
+    return fetch('/cgi-bin/host-action.cgi?host=' + encodeURIComponent(name) +
         '&action=standby-timer&delta=settings&minutes=' + encodeURIComponent(raw) + '&apply=' + apply)
         .then(function(r) { return r.json(); })
         .then(function(data) {
             if (data.error || data.result !== 'applied') throw new Error(data.error || 'Settings were not saved');
             panel.querySelector('.standby-default').textContent = 'Saved TV-off timeout: ' + minutes + ' min from failover start';
-            alert(data.current_applied ? 'Saved for future countdowns and applied to the current countdown (total time since failover started).' :
-                'Saved for future countdowns. The current countdown is unchanged.');
+            feedback.textContent = data.current_applied ? 'Saved and applied to the current countdown.' :
+                'Saved for future countdowns. The current countdown is unchanged.';
             fetchAll(true);
         })
-        .catch(function(err) { alert('Auto TV-off settings failed: ' + String(err)); })
-        .finally(function() { btn.disabled = false; });
+        .catch(function(err) {
+            feedback.textContent = '';
+            error.textContent = 'Could not save TV-off settings: ' + err.message;
+        })
+        .finally(function() {
+            delete btn.dataset.busy;
+            btn.disabled = btn.closest('.host-action-groups')?.dataset.unavailable === 'true';
+        });
 }
 
 function formatStandbyLeft(seconds) {
@@ -970,98 +1099,167 @@ function standbyAdjust(name, delta, btn) {
         .then(function(data) {
             if (data.error || data.result === 'failed') {
                 alert('Standby timer change failed: ' + (data.error || 'unknown error'));
-                btn.disabled = false;
-                btn.removeAttribute('data-busy');
                 return;
             }
-            fetchAll(true);
+            return fetchAll(true);
         })
         .catch(function(err) {
             alert('Standby timer change failed: ' + String(err));
+        })
+        .finally(function() {
             btn.disabled = false;
             btn.removeAttribute('data-busy');
+            updateStandbyTimers();
         });
+}
+
+var lastHostSnapshots = new Map();
+var lastStatusFetch = null;
+var statusRequest = 0;
+
+function syncHostCard(card, replacement) {
+    card.className = replacement.className;
+    replacement.querySelectorAll('[data-card-part]').forEach(function(next) {
+        var current = card.querySelector('[data-card-part="' + next.dataset.cardPart + '"]');
+        if (current.contains(document.activeElement) || current.querySelector('.confirm-inline, [data-busy]')) {
+            if (current.dataset.cardPart === 'standby') {
+                var row = current.querySelector('.standby-row[data-ends]');
+                var nextRow = next.querySelector('.standby-row[data-ends]');
+                if (row && nextRow) {
+                    row.dataset.ends = nextRow.dataset.ends;
+                    row.dataset.min = nextRow.dataset.min;
+                    row.title = nextRow.title;
+                    var reset = row.querySelector('.standby-reset');
+                    var nextReset = nextRow.querySelector('.standby-reset');
+                    if (!reset && nextReset) row.querySelector('.btn-group').appendChild(nextReset);
+                    else if (reset && !nextReset && reset !== document.activeElement) reset.remove();
+                }
+            }
+            return;
+        }
+        if (current.dataset.cardPart === 'details') {
+            var maintenance = current.querySelector('.maintenance-details[open]');
+            var newMaintenance = next.querySelector('.maintenance-details');
+            if (maintenance && newMaintenance) newMaintenance.open = true;
+        }
+        if (current.dataset.cardPart === 'menu' && activeActionHost === card.dataset.host) {
+            next.querySelector('.host-action-button')?.setAttribute('aria-expanded', 'true');
+        }
+        if (current.outerHTML !== next.outerHTML) current.replaceWith(next);
+    });
+}
+
+function renderHostCards(cards, hosts) {
+    var existing = new Map(Array.from(cards.querySelectorAll('[data-host]'), function(card) {
+        return [card.dataset.host, card];
+    }));
+    cards.querySelectorAll('.loading-msg').forEach(function(message) { message.remove(); });
+    var template = document.createElement('template');
+    var attention = 0;
+    hosts.forEach(function(host) {
+        var name = host.client_name || host.hostname || 'unknown';
+        if (!host.error) lastHostSnapshots.set(name, host);
+        var previous = lastHostSnapshots.get(name);
+        var data = host.error && !host.services && previous ? Object.assign({}, previous, {error:host.error}) : host;
+        if (hostHealth(data) !== 'ok' || isHostStale(data)) attention++;
+        template.innerHTML = renderCard(data);
+        var replacement = template.content.firstElementChild;
+        var card = existing.get(name);
+        if (card) syncHostCard(card, replacement);
+        else cards.appendChild(replacement);
+        existing.delete(name);
+    });
+    existing.forEach(function(card, name) {
+        card.remove();
+        lastHostSnapshots.delete(name);
+    });
+    if (!hosts.length) cards.innerHTML = '<p class="loading-msg">No clients enrolled yet. Enroll a monitoring client to see its status here.</p>';
+    var overview = document.getElementById('hostOverview');
+    overview.hidden = !hosts.length;
+    overview.innerHTML = (attention ? '<strong>' + attention + ' ' + (attention === 1 ? 'needs' : 'need') +
+        ' attention</strong> &middot; ' : '') + (hosts.length - attention) + ' healthy';
+    updateStandbyTimers();
+    updateHostActionsState(hosts.find(function(host) {
+        return (host.client_name || host.hostname || 'unknown') === activeActionHost;
+    }));
 }
 
 function fetchAll(force) {
     var cards = document.getElementById('cards');
-    var url = '/cgi-bin/fetch-status.cgi';
-    if (force) url += '?refresh=1';
-    fetch(url)
-        .then(function(r) { return r.json(); })
+    var status = document.getElementById('lastUpdate');
+    var request = ++statusRequest;
+    fetchDeviceStatus();
+    return fetchJson('/cgi-bin/fetch-status.cgi' + (force ? '?refresh=1' : ''))
         .then(function(data) {
-            if (!Array.isArray(data)) {
-                cards.innerHTML = '<div class="loading-msg" style="color:#c0392b;">Error: ' + escapeHtml(data.error || 'unexpected response') + '</div>';
-                return;
-            }
-            if (data.length === 0) {
-                cards.innerHTML = '<div class="loading-msg">No clients enrolled yet.<br><br>Run <code>sudo ./install-client.sh</code> on a host to add it.</div>';
-                return;
-            }
-            var html = '';
-            data.forEach(function(d) { html += renderCard(d); });
-            cards.innerHTML = html;
-            updateStandbyTimers();
-            document.getElementById('lastUpdate').textContent = 'Updated ' + new Date().toLocaleTimeString();
-            fetchDeviceStatus();
+            if (request !== statusRequest) return;
+            if (!Array.isArray(data)) throw new Error(data?.error || 'Unexpected status response');
+            renderHostCards(cards, data);
+            lastStatusFetch = new Date();
+            status.parentElement.dataset.stale = 'false';
+            status.textContent = 'Dashboard fetched at ' + lastStatusFetch.toLocaleTimeString();
         })
         .catch(function(err) {
-            cards.innerHTML = '<div class="loading-msg" style="color:#c0392b;">Failed to fetch status: ' + escapeHtml(String(err)) + '</div>';
+            if (request !== statusRequest) return;
+            status.parentElement.dataset.stale = 'true';
+            document.getElementById('hostOverview').hidden = true;
+            status.textContent = 'Could not refresh host status: ' + err.message + (lastStatusFetch ?
+                '. Showing last known data from the dashboard fetch at ' + lastStatusFetch.toLocaleTimeString() + '.' : '.');
+            if (!cards.querySelector('.card')) cards.replaceChildren();
+            updateHostActionsState(null);
         });
 }
 
-function fetchDeviceStatus() {
-    fetch('/cgi-bin/device-status.cgi')
-        .then(function(r) { return r.json(); })
+var deviceStatusRequest = 0;
+
+function fetchDeviceStatus(force) {
+    var request = ++deviceStatusRequest;
+    var section = document.getElementById('devSection');
+    var container = document.getElementById('devCards');
+    var message = document.getElementById('deviceUpdate');
+    return fetchJson('/cgi-bin/device-status.cgi' + (force ? '?refresh=1' : ''))
         .then(function(ds) {
-            if (!ds || ds.error) return;
+            if (request !== deviceStatusRequest) return;
+            if (!ds || ds.error || typeof ds !== 'object' || Array.isArray(ds)) throw new Error('Device status unavailable');
             var keys = Object.keys(ds);
-            if (keys.length === 0) return;
-            var section = document.getElementById('devSection');
-            var container = document.getElementById('devCards');
-            var html = '';
+            section.hidden = !keys.length;
+            message.textContent = '';
+            var cards = new Map(Array.from(container.children, function(card) { return [card.dataset.device, card]; }));
+            var template = document.createElement('template');
             keys.forEach(function(name) {
                 var entry = ds[name];
                 var status = (entry && typeof entry === 'object') ? entry.status : entry;
                 var url = (entry && typeof entry === 'object') ? entry.url : '';
                 if (!/^https?:\/\//i.test(url || '')) url = '';
-                var dotClass = status === 'online' ? 'online' : 'offline';
+                var dotClass = status === 'online' ? 'online' : status === 'offline' ? 'offline' : 'unknown';
+                var statusHtml = '<span class="dev-dot ' + dotClass + '">' +
+                    (dotClass === 'online' ? '<span aria-hidden="true">&#10003;</span> Online' :
+                    dotClass === 'offline' ? '<span aria-hidden="true">&times;</span> Offline' : 'Unknown') + '</span>';
                 var nameHtml = url ?
                     '<a class="card-name" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
-                        escapeHtml(name) + ' <span class="ext-icon">&#8599;</span></a>' :
+                        escapeHtml(name) + ' <span class="ext-icon" aria-hidden="true">&#8599;</span></a>' :
                     '<span class="card-name">' + escapeHtml(name) + '</span>';
-                html += '<div class="dev-card">' +
-                    nameHtml +
-                    '<span><span class="dev-dot ' + dotClass + '" id="dev-dot-' + escapeHtml(name) + '"></span>' +
-                    '<button style="margin-left:6px;padding:2px 6px;font-size:11px" onclick="refreshDevice(\'' + escapeAttr(name) + '\')">' +
-                    '&#x21bb;</button></span></div>';
+                template.innerHTML = '<div class="dev-card" data-device="' + escapeHtml(name) + '">' +
+                    nameHtml + '<div class="dev-controls">' + statusHtml +
+                    '<button aria-label="Refresh ' + escapeHtml(name) + '" onclick="refreshDevice()">Refresh</button></div></div>';
+                var card = cards.get(name);
+                var next = template.content.firstElementChild;
+                if (!card) container.appendChild(next);
+                else if (card.contains(document.activeElement)) card.querySelector('.dev-dot').replaceWith(next.querySelector('.dev-dot'));
+                else if (card.outerHTML !== next.outerHTML) card.replaceWith(next);
+                cards.delete(name);
             });
-            container.innerHTML = html;
-            section.style.display = '';
-        })
-        .catch(function() { /* device-status is optional */ });
-}
-
-function refreshDevice(name) {
-    var dot = document.getElementById('dev-dot-' + name);
-    if (dot) { dot.className = 'dev-dot'; dot.style.background = '#7f8c8d'; }
-    fetch('/cgi-bin/device-status.cgi?refresh=1')
-        .then(function(r) { return r.json(); })
-        .then(function(ds) {
-            if (!ds || ds.error) return;
-            for (var k in ds) {
-                var entry = ds[k];
-                var st = (entry && typeof entry === 'object') ? entry.status : entry;
-                var el = document.getElementById('dev-dot-' + k);
-                if (el) {
-                    el.className = 'dev-dot ' + (st === 'online' ? 'online' : 'offline');
-                    el.style.background = '';
-                }
-            }
+            cards.forEach(function(card) { card.remove(); });
         })
         .catch(function() {
-            if (dot) { dot.className = 'dev-dot offline'; dot.style.background = ''; }
+            if (request === deviceStatusRequest && container.childElementCount) {
+                message.textContent = 'Could not refresh devices. Showing last known status.';
+            }
         });
+}
+
+function refreshDevice() {
+    document.getElementById('deviceUpdate').textContent = 'Refreshing devices\u2026';
+    return fetchDeviceStatus(true);
 }
 
 function refreshOne(name) {
@@ -1107,7 +1305,7 @@ function cecControl(name, action) {
                 el.innerHTML = '&#9888; ' + escapeHtml(data.error);
                 return;
             }
-            var color = data.result === 'on' ? '#27ae60' : data.result === 'standby' ? '#f39c12' : '#7eb8da';
+            var color = data.result === 'standby' ? 'var(--warning)' : 'var(--muted)';
             el.innerHTML = '<span style="color:' + color + '">&#9679;</span> ' +
                 escapeHtml(action) + ': <b>' + escapeHtml(data.result) + '</b> &nbsp; ' +
                 '<span class="cec-ago" data-ts="' + Date.now() + '">0s ago</span>';
@@ -1144,7 +1342,15 @@ function captureScreen(name) {
             if (ct.indexOf('image/') === 0) {
                 return r.blob().then(function(blob) {
                     var url = URL.createObjectURL(blob);
-                    el.innerHTML = '<img src="' + url + '" alt="Screenshot" onclick="window.open(this.src)">';
+                    var link = document.createElement('a');
+                    var image = document.createElement('img');
+                    link.href = url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    image.src = url;
+                    image.alt = 'Open full-size screenshot for ' + name;
+                    link.appendChild(image);
+                    el.replaceChildren(link);
                 });
             }
             return r.json().then(function(data) {
@@ -1156,28 +1362,74 @@ function captureScreen(name) {
         });
 }
 
-function toggleMenu(ev, name) {
-    ev.stopPropagation();
-    var menu = document.getElementById('menu-' + name);
-    if (!menu) return;
-    var wasOpen = menu.classList.contains('open');
-    closeMenus();
-    if (!wasOpen) menu.classList.add('open');
+var activeActionHost = null;
+var hostActionsDialog = document.getElementById('hostActions');
+
+function openHostActions(trigger) {
+    if (hostActionsDialog.open) return;
+    activeActionHost = trigger.closest('[data-host]').dataset.host;
+    var content = trigger.parentElement.querySelector('template').content.cloneNode(true);
+    var tabs = hostActionsDialog.querySelector('.host-action-tabs');
+    var count = 0;
+    tabs.replaceChildren();
+    content.querySelectorAll('.action-group').forEach(function(group) {
+        var index = count++;
+        group.id = 'hostActionGroup' + index;
+        group.hidden = index !== 0;
+        var tab = document.createElement('button');
+        tab.textContent = group.dataset.label;
+        tab.setAttribute('aria-controls', group.id);
+        tab.setAttribute('aria-pressed', String(index === 0));
+        tab.addEventListener('click', function() {
+            Array.from(tabs.children).forEach(function(button) {
+                var selected = button === tab;
+                button.setAttribute('aria-pressed', String(selected));
+                document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+            });
+        });
+        tabs.appendChild(tab);
+    });
+    hostActionsDialog.querySelector('#hostActionsName').textContent = activeActionHost;
+    hostActionsDialog.querySelector('.host-action-groups').replaceChildren(content);
+    hostActionsDialog.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+    updateHostActionsState(document.querySelector('.refresh-bar').dataset.stale === 'true' ? null :
+        lastHostSnapshots.get(activeActionHost));
 }
 
-function toggleSub(ev, name) {
-    ev.stopPropagation();
-    var sub = document.getElementById('sub-' + name);
-    if (sub) sub.classList.toggle('open');
+function updateHostActionsState(host) {
+    if (!hostActionsDialog.open) return;
+    var unavailable = !host || !!host.error;
+    var groups = hostActionsDialog.querySelector('.host-action-groups');
+    groups.dataset.unavailable = String(unavailable);
+    var notice = document.getElementById('hostActionsState');
+    notice.textContent = unavailable ? 'Host status is unavailable. Actions will be available after refresh.' : '';
+    groups.querySelectorAll('button').forEach(function(button) {
+        button.disabled = unavailable || button.hasAttribute('data-busy');
+    });
 }
 
 function closeMenus() {
-    var opens = document.querySelectorAll('.menu-dropdown.open, .menu-sub.open');
-    for (var i = 0; i < opens.length; i++) opens[i].classList.remove('open');
+    if (hostActionsDialog.open) hostActionsDialog.close();
 }
-document.addEventListener('click', closeMenus);
+hostActionsDialog.addEventListener('close', function() {
+    if (hostActionsDialog.open) return;
+    var card = Array.from(document.querySelectorAll('#cards [data-host]')).find(function(card) {
+        return card.dataset.host === activeActionHost;
+    });
+    var trigger = card?.querySelector('.host-action-button');
+    trigger?.setAttribute('aria-expanded', 'false');
+    (trigger || document.getElementById('hostsTitle')).focus({preventScroll:true});
+    activeActionHost = null;
+});
+hostActionsDialog.addEventListener('click', function(event) {
+    if (event.target !== hostActionsDialog) return;
+    var rect = hostActionsDialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) closeMenus();
+});
 
-// Menu wrappers: close the dropdown, then run the existing action.
+// Close the dialog before actions that report results on the card or in a confirmation.
 function restartServiceMenu(host, service) { closeMenus(); restartService(host, service); }
 function checkCecMenu(host) { closeMenus(); checkCec(host); }
 function cecControlMenu(host, action) { closeMenus(); cecControl(host, action); }

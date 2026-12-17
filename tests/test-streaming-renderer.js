@@ -5,7 +5,8 @@ const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'server', 'index.html'), 'utf8');
 const context = vm.createContext({URL});
 for (const name of ['statusClass','monitorSeverityRank','monitorGroupSummary','rememberMonitorGroup',
-    'renderMonitorService','renderMonitorServices','streamingPageUrl','escapeHtml','escapeAttr']) {
+    'renderMonitorService','renderMonitorServices','streamingPageUrl','escapeHtml','escapeAttr',
+    'kioskServicePair','expectedIdleService']) {
     const start = html.indexOf(`function ${name}(`);
     const end = /\n\}\r?\n/.exec(html.slice(start));
     assert(start >= 0 && end, name);
